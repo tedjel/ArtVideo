@@ -1,0 +1,6 @@
+<resources>
+    <color name="background">#14181A</color>
+    <style name="Theme.ArtVideo" parent="android:Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@color/background</item>
+    </style>
+</resources>
