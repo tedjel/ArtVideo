@@ -18,6 +18,30 @@ Tests run without a device. The second command also saves screenshots to `app/bu
 ./gradlew testDebugUnitTest -Proborazzi.test.record=true
 ```
 
+## Release build
+
+Updates only install over an app signed with the same key, so make one key and keep it for good.
+Do this once, in the project folder:
+
+```bash
+keytool -genkeypair -v -keystore artvideo-release.jks -alias artvideo -keyalg RSA -keysize 4096 -validity 10000
+```
+
+Then copy `keystore.properties.example` to `keystore.properties` and put your password in it. Git
+ignores both the key and that file. Back them up somewhere safe and private: a lost key can't be
+replaced, and anyone who has it can publish updates as you.
+
+For each release, raise `versionCode` and `versionName` in `app/build.gradle.kts`, then:
+
+```bash
+./gradlew assembleRelease
+```
+
+The result is `app/build/outputs/apk/release/app-release.apk`. If it is called
+`app-release-unsigned.apk`, `keystore.properties` wasn't found.
+
+A TV with the debug build on it needs that uninstalled first, which also deletes its library.
+
 ## Where things are
 
 | | |

@@ -1,3 +1,4 @@
+import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -6,6 +7,12 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.roborazzi)
+}
+
+// Where the release key is and its passwords. Private to each developer, so never committed;
+// see "Release build" in the README. Without it, release builds come out unsigned.
+val signing = rootProject.file("keystore.properties").takeIf { it.exists() }?.let { file ->
+    Properties().apply { file.inputStream().use(::load) }
 }
 
 android {
@@ -18,6 +25,24 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
+    }
+
+    signingConfigs {
+        if (signing != null) {
+            fun setting(name: String) = requireNotNull(signing.getProperty(name)?.trim()?.ifEmpty { null }) {
+                "keystore.properties has no $name"
+            }
+            create("release") {
+                storeFile = rootProject.file(setting("storeFile"))
+                storePassword = setting("storePassword")
+                keyAlias = setting("keyAlias")
+                keyPassword = setting("keyPassword")
+            }
+        }
+    }
+
+    buildTypes {
+        release { signingConfig = signingConfigs.findByName("release") }
     }
 
     buildFeatures { compose = true }
