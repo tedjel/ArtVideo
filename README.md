@@ -36,4 +36,7 @@ Tests run without a device. The second command also saves screenshots to `app/bu
 - Which video formats play depends on the TV. Most can't decode ProRes; the app says so on screen.
 - The sample artworks in `assets/samples` are copied into the library on first launch.
 
-The Hanken Grotesk font is under the SIL Open Font License, in `licenses/`.
+## Licence
+
+MIT, see [LICENSE](LICENSE). The Hanken Grotesk font has its own licence, the SIL Open Font License,
+in [`licenses/`](licenses/HankenGrotesk-OFL.txt).
